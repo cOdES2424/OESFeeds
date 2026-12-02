@@ -63,6 +63,18 @@ class PaginationTests(unittest.TestCase):
                 self.assertEqual(result["completion_basis"], "explicit page counter")
                 self.assertEqual(get.call_count, 1)
 
+    def test_creation_date_search_accepts_a_different_image_date(self):
+        entry = dict(record(1), date="2026-11-09")
+        result, _ = self.run_search({
+            0: response([entry], '<div class="pager">Page 1 of 1</div>'),
+        })
+        self.assertEqual(result["outcome"], nov.RESULTS_FOUND)
+        self.assertEqual(result["date"], "2026-11-17")
+        self.assertEqual(result["records"], [dict(entry, link="https://apps.occ.ok.gov/doc/1")])
+        channel = ET.Element("channel")
+        item = nov.rss_item(channel, result["records"][0], NOW)
+        self.assertEqual(item.findtext("pubDate"), "Mon, 09 Nov 2026 00:00:00 +0000")
+
     def test_empty_retried(self):
         result, get = self.run_search({})
         self.assertEqual(result["outcome"], nov.UNVERIFIED_EMPTY)

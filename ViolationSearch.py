@@ -180,7 +180,7 @@ def pagination_metadata(soup, page):
     return None
 
 
-def parse_search_page(response, page, search_date):
+def parse_search_page(response, page):
     soup = BeautifulSoup(response.content, "html.parser")
     if soup.find("input", type="password"):
         raise ValueError("The portal returned a login form.")
@@ -200,8 +200,10 @@ def parse_search_page(response, page, search_date):
         image_id, facility, description, document_date = [
             columns[index].get_text(" ", strip=True) for index in (1, 2, 3, 5)
         ]
-        if not image_id.isdecimal() or not description or parse_search_date(document_date) != search_date:
-            raise ValueError("Invalid document ID, description or date for this search.")
+        if not image_id.isdecimal() or not description:
+            raise ValueError("Invalid document ID or description.")
+        # OCC can return documents by Creation Time. Image Date is used for RSS.
+        parse_search_date(document_date)
         anchor = columns[0].find("a", href=True)
         if not anchor:
             raise ValueError("Document link missing.")
@@ -220,7 +222,7 @@ def fetch_page(session, search_date, page):
             response = request_search_page(session, search_date, page, attempt)
             if response is None:
                 raise ValueError("Document page request failed.")
-            documents, total = parse_search_page(response, page, search_date)
+            documents, total = parse_search_page(response, page)
         except (requests.RequestException, ValueError) as exc:
             request_failures += 1
             print(f"Page {page} failed validation or retrieval ({type(exc).__name__}).", flush=True)
