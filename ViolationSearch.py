@@ -353,6 +353,9 @@ def git_history(revision="HEAD"):
                 for item in root.findall("./channel/item"):
                     image_id, guid = document_identity(item)
                     if guid == STATUS_GUID:
+                        timestamp = item.findtext("pubDate")
+                        if timestamp:
+                            evidence[STATUS_GUID] = timestamp
                         continue
                     for key in (image_id, guid):
                         if key:
@@ -407,7 +410,8 @@ def write_feed(feed_path, summaries, history, now, approved_ids=None):
     ET.SubElement(channel, "link").text = SEARCH_URL
     ET.SubElement(channel, "description").text = "Feed of violations from the Oklahoma Corporation Commission"
     ET.SubElement(channel, "language").text = "en-US"
-    ET.SubElement(channel, "lastBuildDate").text = format_datetime(now)
+    build_date = ET.SubElement(channel, "lastBuildDate")
+    build_date.text = previous.findtext("./channel/lastBuildDate")
 
     candidates = []
     seen = set()
@@ -415,9 +419,13 @@ def write_feed(feed_path, summaries, history, now, approved_ids=None):
         receipt.attrib["id"]: datetime.fromisoformat(receipt.text)
         for receipt in previous.findall(f"./channel/{OVERFLOW}")
     }
+    previous_status = None
     for item in previous.findall("./channel/item"):
         image_id, guid = document_identity(item)
-        if guid == STATUS_GUID or not guid or image_id in seen or guid in seen:
+        if guid == STATUS_GUID:
+            previous_status = item
+            continue
+        if not guid or image_id in seen or guid in seen:
             continue
         seen.update(key for key in (image_id, guid) if key)
         stored = item.findtext(DISCOVERED)
@@ -469,15 +477,24 @@ def write_feed(feed_path, summaries, history, now, approved_ids=None):
         if first > now - RETENTION:
             ET.SubElement(channel, OVERFLOW, id=image_id).text = first.isoformat()
     status = ET.SubElement(channel, "item")
-    label = summaries[0]["outcome"] if len(summaries) == 1 else "historical search summaries"
-    ET.SubElement(status, "title").text = f"Status: OCC search — {label}"
+    ET.SubElement(status, "title").text = "Status: OCC search"
     ET.SubElement(status, "link").text = SEARCH_URL
     ET.SubElement(status, "description").text = status_description(summaries)
     ET.SubElement(status, "guid", isPermaLink="false").text = STATUS_GUID
-    ET.SubElement(status, "pubDate").text = format_datetime(now)
+    # Keep the status identity and publication timestamp stable across updates.
+    status_date = (
+        previous_status.findtext("pubDate") if previous_status is not None
+        else history.get(STATUS_GUID)
+    )
+    if status_date:
+        ET.SubElement(status, "pubDate").text = status_date
 
     tree = ET.ElementTree(rss)
     ET.indent(tree, space="  ")
+    ET.indent(previous, space="  ")
+    if ET.tostring(previous) == ET.tostring(rss):
+        return
+    build_date.text = format_datetime(now)
     with tempfile.NamedTemporaryFile(dir=feed_path.parent, delete=False) as output:
         temporary_path = Path(output.name)
         try:

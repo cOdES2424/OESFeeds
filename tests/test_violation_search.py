@@ -170,6 +170,39 @@ class FeedTests(unittest.TestCase):
         self.assertEqual(item.findtext("pubDate"), "original")
         self.assertEqual(item.findtext(nov.DISCOVERED), first.isoformat())
 
+    def test_status_updates_without_republishing_or_churning_the_feed(self):
+        legacy_date = "Wed, 02 Dec 2026 10:01:46 +0000"
+        history = {nov.STATUS_GUID: legacy_date}
+        initial = [summary([], nov.UNVERIFIED_EMPTY)]
+        nov.write_feed(self.path, initial, history, NOW)
+        first = self.path.read_bytes()
+        nov.write_feed(self.path, initial, history, NOW + timedelta(hours=1))
+        self.assertEqual(self.path.read_bytes(), first)
+        nov.write_feed(self.path, [summary([], nov.INCOMPLETE)], {}, NOW + timedelta(hours=2))
+        initial_item, = ET.fromstring(first).findall("./channel/item")
+        updated_item, = ET.parse(self.path).findall("./channel/item")
+        for field in ("guid", "title", "link", "pubDate"):
+            self.assertEqual(initial_item.findtext(field), updated_item.findtext(field))
+        self.assertEqual(updated_item.findtext("pubDate"), legacy_date)
+        self.assertIn(nov.INCOMPLETE, updated_item.findtext("description"))
+        self.assertNotEqual(self.path.read_bytes(), first)
+
+    def test_brand_new_status_does_not_get_a_publication_date(self):
+        nov.write_feed(self.path, [summary([], nov.UNVERIFIED_EMPTY)], {}, NOW)
+        status, = ET.parse(self.path).findall("./channel/item")
+        self.assertIsNone(status.find("pubDate"))
+
+    def test_expired_or_absent_legacy_items_are_never_reintroduced(self):
+        latest = record(1)
+        old = record(2)
+        root = ET.fromstring('<rss><channel /></rss>')
+        item = nov.rss_item(root.find("channel"), latest, NOW)
+        item.remove(item.find(nov.DISCOVERED))
+        ET.ElementTree(root).write(self.path)
+        history = {key: {"at": (NOW - timedelta(hours=73)).isoformat()} for key in ("1", "2")}
+        nov.write_feed(self.path, [summary([latest, old])], history, NOW)
+        self.assertEqual(self.documents(), [])
+
     def test_maximum_prioritizes_new_discoveries(self):
         nov.write_feed(self.path, [summary(record(i) for i in range(200))], {}, NOW)
         nov.write_feed(self.path, [summary([record(200)])], {}, NOW + timedelta(hours=1))
