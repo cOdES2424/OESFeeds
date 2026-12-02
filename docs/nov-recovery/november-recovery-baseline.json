@@ -1,0 +1,886 @@
+{
+  "scope": "2026-11-09 through 2026-11-17 inclusive",
+  "basis": "Historical publication evidence and production logs only. No authenticated backfill results.",
+  "dates": [
+    {
+      "date": "2026-11-09",
+      "authenticated_backfill": "Not run",
+      "production_searches": [
+        {
+          "run_id": 45324496726,
+          "document_rows": 0,
+          "unique_matches": 0,
+          "assessment": "Unverified empty"
+        },
+        {
+          "run_id": 45495385453,
+          "document_rows": 232,
+          "unique_matches": 29,
+          "assessment": "Matches retrieved; trailing blank heuristic"
+        }
+      ],
+      "published_document_count": 29,
+      "potentially_missed_documents": null
+    },
+    {
+      "date": "2026-11-10",
+      "authenticated_backfill": "Not run",
+      "production_searches": [
+        {
+          "run_id": 45536389921,
+          "document_rows": 0,
+          "unique_matches": 0,
+          "assessment": "Unverified empty"
+        },
+        {
+          "run_id": 45700052931,
+          "document_rows": 0,
+          "unique_matches": 0,
+          "assessment": "Unverified empty"
+        }
+      ],
+      "published_document_count": 0,
+      "potentially_missed_documents": null
+    },
+    {
+      "date": "2026-11-11",
+      "authenticated_backfill": "Not run",
+      "production_searches": [
+        {
+          "run_id": 45739584085,
+          "document_rows": 11,
+          "unique_matches": 0,
+          "assessment": "Other rows only; trailing blank heuristic"
+        },
+        {
+          "run_id": 45894095575,
+          "document_rows": 0,
+          "unique_matches": 0,
+          "assessment": "Unverified empty"
+        }
+      ],
+      "published_document_count": 0,
+      "potentially_missed_documents": null
+    },
+    {
+      "date": "2026-11-12",
+      "authenticated_backfill": "Not run",
+      "production_searches": [
+        {
+          "run_id": 45925816969,
+          "document_rows": 0,
+          "unique_matches": 0,
+          "assessment": "Unverified empty"
+        },
+        {
+          "run_id": 46064860334,
+          "document_rows": 0,
+          "unique_matches": 0,
+          "assessment": "Unverified empty"
+        }
+      ],
+      "published_document_count": 0,
+      "potentially_missed_documents": null
+    },
+    {
+      "date": "2026-11-13",
+      "authenticated_backfill": "Not run",
+      "production_searches": [
+        {
+          "run_id": 46094743712,
+          "document_rows": 0,
+          "unique_matches": 0,
+          "assessment": "Unverified empty"
+        },
+        {
+          "run_id": 46181396585,
+          "document_rows": 0,
+          "unique_matches": 0,
+          "assessment": "Unverified empty"
+        }
+      ],
+      "published_document_count": 0,
+      "potentially_missed_documents": null
+    },
+    {
+      "date": "2026-11-14",
+      "authenticated_backfill": "Not run",
+      "production_searches": [
+        {
+          "run_id": 46205335200,
+          "document_rows": 0,
+          "unique_matches": 0,
+          "assessment": "Unverified empty"
+        },
+        {
+          "run_id": 46303300092,
+          "document_rows": 0,
+          "unique_matches": 0,
+          "assessment": "Unverified empty"
+        }
+      ],
+      "published_document_count": 0,
+      "potentially_missed_documents": null
+    },
+    {
+      "date": "2026-11-15",
+      "authenticated_backfill": "Not run",
+      "production_searches": [
+        {
+          "run_id": 46332784739,
+          "document_rows": 0,
+          "unique_matches": 0,
+          "assessment": "Unverified empty"
+        }
+      ],
+      "published_document_count": 0,
+      "potentially_missed_documents": null
+    },
+    {
+      "date": "2026-11-16",
+      "authenticated_backfill": "Not run",
+      "production_searches": [
+        {
+          "run_id": 46548953869,
+          "document_rows": 0,
+          "unique_matches": 0,
+          "assessment": "Unverified empty"
+        },
+        {
+          "run_id": 46610491326,
+          "document_rows": 0,
+          "unique_matches": 0,
+          "assessment": "Unverified empty"
+        }
+      ],
+      "published_document_count": 0,
+      "potentially_missed_documents": null
+    },
+    {
+      "date": "2026-11-17",
+      "authenticated_backfill": "Not run",
+      "production_searches": [
+        {
+          "run_id": 46856738657,
+          "document_rows": 0,
+          "unique_matches": 0,
+          "assessment": "Unverified empty"
+        },
+        {
+          "run_id": 46914779523,
+          "document_rows": 172,
+          "unique_matches": 35,
+          "assessment": "Matches retrieved; trailing blank heuristic"
+        }
+      ],
+      "published_document_count": 35,
+      "potentially_missed_documents": null
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "21767645",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "aa42e2a2f0de897a5139f2f6b87cb609",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767644",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "4bdbc972e67fb46c3cdd9045b4bf4d60",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767643",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "75575bd981e82d95df9aeb4daa8cedd2",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767642",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "f2ec1ab67c7f57584053ffb7340dd4a8",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767641",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "6b3895f28c96efb2cc3fc311d75e4728",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767639",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "d24415c06cbacba32eebdd178f1b8626",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767637",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "d132732be1124a031b0504a3b6669f15",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767636",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "eefb108df4a4ecd083a4fcc17378f265",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767634",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "b5d45be58f0a13d860e4adab83c07890",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767633",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "ca9eef3a5823e6dadc35a66fc3f1ee9a",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767632",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "9478ef52baa9faf34302881f057e2655",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767631",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "dff69c1d42df9a71a0b0c6488b1cf1ef",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767630",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "21b75ca1fca961658640fa936c4d1fd0",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767629",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "3770153a1468117567960859439e9bc9",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767628",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "4504de624d56cafdc2c6107475651831",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767627",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "726c26ca90f6baa1bcc4ff7f27327d46",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767626",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "776d5986272be4ca68e11536166fd409",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767625",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "385a2c566734ca74588cc33529b35c73",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767624",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "277a0c3502cd96039ae1e543119d53a8",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767623",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "763c18d21dacf8927edd1e7fe140e726",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767622",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "59883ab3e4c7201b44193e5912a73c36",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767621",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "0accd12bc5bd1ff25158b7d4955c4aea",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767620",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "6232d33bfb8eee8e090a67c470bc94cf",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767619",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "0cb6612157167d2840e57e890a285c5f",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767618",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "51e8fac9013f81037dd2fc4b7126c233",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767617",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "9fb566b12af0236035dc014efdb1d483",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767616",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "ab3c8159349a06c4d933d28a0d089b8f",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21767615",
+      "document_date": "2026-11-09",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "1f59440d9129dbce4e3cf7c302b101c5",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21764634",
+      "document_date": "2026-11-09",
+      "description": "Facility Correspondence SOR",
+      "guid": "05304a22935861d81649f6b04ea9d5ed",
+      "first_rss_commit_in_audit": "720b19253da59b5add84f94584ed9395705bf4ca",
+      "first_rss_commit_time_central": "2026-11-24T15:54:40-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787481",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "a9f08ce1d3a70cdda968f9b5c257c48b",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787480",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "1d9546e3a616fec0384458d26b09fe5d",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787479",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "f22a633f3e793ab1332ebb9f3af8b612",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787478",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "7a882901204d44197d406097334ac4a5",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787477",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "14a594f52ed65094aaae81a1428050a4",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787476",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "6a1823d0c152220001a3539426376f3e",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787475",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "a1712d150e0bc3bad3e6ac146df82279",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787474",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "43b63e138e205da877e4e9101f1c87f3",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787473",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "bd77c4996bce2199bc155b05d726ac30",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787472",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "1efebfdc344a53923c3bb1a8c6ed624c",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787471",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "032bf55143f105595cd5c05e8c38832e",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787470",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "095c180dc9d83511cb6b94ede4dce139",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787469",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "8b8651c1858b429601a710f0deb047d5",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787468",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "42452e7604272d6b0410a8e0a2d882b6",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787467",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "6b507009e41601ecb385e7999f6d6b6a",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787466",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "5f3bdebd9dd512e8d3b53a1556c48c5e",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787465",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "291a29fe0a226a2d7c72559ab424c363",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787464",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "c0a6295a6127e06b9e3c24d99ee32fe9",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787463",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "54fc9b8e57e9fcf0ea78dd5bdd8cd96b",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787461",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV Followup",
+      "guid": "e41ce668f52f506cdcb5639bb6a12937",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787460",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "bb2f71eed557f2fbccedda4395be1154",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787459",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "96b185a4155df470acd4821a2c1a0d7d",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787458",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "a4dc5766c80b51e8cc7bdbdb8b381664",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787457",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "cc12b4de5f97de6a4f87a36c5f741a7b",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787456",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "88f09d49db7d168662ec47bda6247d6c",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787455",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "7252e9b66714973133fbbb3f04e47919",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787454",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "29fcd8b64a5fdc6b9fa84984faec304a",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787453",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "96e78a22093e06644e756c9da6629f28",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787452",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "2ef65a461f35f6256fd1b5da73e3b05f",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787451",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "8c0a33afcb6d2f318c8af2f87ccba3ad",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21787450",
+      "document_date": "2026-11-17",
+      "description": "Facility Comp/Enf NOV",
+      "guid": "61294f35e4361f27b190265bc7e02ac9",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21785055",
+      "document_date": "2026-11-17",
+      "description": "Facility Correspondence Release Reporting",
+      "guid": "6f9a5395f9971dd26ce6a3ba7c322776",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21785053",
+      "document_date": "2026-11-17",
+      "description": "Facility Correspondence Release Reporting",
+      "guid": "1d6c663d681e6dda5a13d9cc32037a9d",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21785051",
+      "document_date": "2026-11-17",
+      "description": "Facility Correspondence Release Reporting",
+      "guid": "7dd5981d18cc2bccdd6cdac58e2eca1a",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    },
+    {
+      "document_id": "21785048",
+      "document_date": "2026-11-17",
+      "description": "Facility Correspondence Release Reporting",
+      "guid": "f5dc750b0b92d70e9a872678455261d0",
+      "first_rss_commit_in_audit": "453aee15244383dec7fb3b74c75366d6c2f4149b",
+      "first_rss_commit_time_central": "2026-12-02T09:30:05-06:00",
+      "additional_rss_commits": [],
+      "evidence": "Previously published in RSS",
+      "publishing_run_search_completeness": "Matches retrieved; trailing blank heuristic"
+    }
+  ]
+}

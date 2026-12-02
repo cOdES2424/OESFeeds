@@ -1,32 +1,53 @@
 name: Violation Search
 
 on:
-  push:
-    branches:
-      - main
-
   workflow_dispatch:
     inputs:
       test_date:
-        description: 'Optional test date (MM/DD/YYYY or YYYY-MM-DD). Test runs do not update the RSS feed.'
-        required: false
+        description: 'Single date (MM/DD/YYYY or YYYY-MM-DD). Read-only unless Publish is selected.'
         type: string
-
+      start_date:
+        description: 'First date of an inclusive range (MM/DD/YYYY or YYYY-MM-DD).'
+        type: string
+      end_date:
+        description: 'Last date of an inclusive range (MM/DD/YYYY or YYYY-MM-DD).'
+        type: string
+      mode:
+        description: 'Auto runs production without dates and a read-only test with dates. Publish requires owner-approved IDs.'
+        type: choice
+        default: auto
+        options:
+          - auto
+          - test
+          - publish
+      approved_ids:
+        description: 'Publish only. Comma- or space-separated document IDs approved by the owner.'
+        type: string
   schedule:
-    - cron: '0 12 * * *'  # 12:00 PM UTC (6:00 AM Central Standard Time; 7:00 AM during daylight time)
-    - cron: '0 19 * * *'  # 7:00 PM UTC (1:00 PM Central Standard Time; 2:00 PM during daylight time)
+    - cron: '0 12 * * *'
+    - cron: '0 19 * * *'
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  search:
+  test-search:
+    if: github.event_name == 'workflow_dispatch' && !(inputs.mode == 'publish' || (inputs.mode == 'auto' && !inputs.test_date && !inputs.start_date && !inputs.end_date))
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     environment: login
+    env:
+      TEST_DATE: ${{ inputs.test_date || '' }}
+      START_DATE: ${{ inputs.start_date || '' }}
+      END_DATE: ${{ inputs.end_date || '' }}
+      SEARCH_MODE: test
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -34,33 +55,60 @@ jobs:
           python-version: '3.x'
 
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install requests beautifulsoup4
+        run: python -m pip install requests beautifulsoup4
 
-      - name: Run Violation Search
+      - name: Run read-only search
         env:
           USERNAME: ${{ secrets.USERNAME }}
           PASSWORD: ${{ secrets.PASSWORD }}
-          TEST_DATE: ${{ github.event.inputs.test_date || '' }}
-        run: python ViolationSearch.py
+          HISTORY_REF: origin/main
+        run: python ViolationSearch.py --manifest "$RUNNER_TEMP/nov-recovery.json"
 
-      - name: Show Git status
-        if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.test_date == '' }}
-        run: git status --short
+      - name: Upload read-only recovery manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: nov-recovery
+          path: ${{ runner.temp }}/nov-recovery.json
+          if-no-files-found: error
+          retention-days: 14
 
-      - name: Commit updated RSS feed
-        if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.test_date == '' }}
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add violation_search_feed.xml
+  publish-feed:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode == 'publish' || (inputs.mode == 'auto' && !inputs.test_date && !inputs.start_date && !inputs.end_date))
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment: login
+    permissions:
+      contents: write
+    concurrency:
+      group: violation-feed-writer
+      cancel-in-progress: false
+    env:
+      TEST_DATE: ${{ inputs.test_date || '' }}
+      START_DATE: ${{ inputs.start_date || '' }}
+      END_DATE: ${{ inputs.end_date || '' }}
+      SEARCH_MODE: ${{ inputs.mode == 'publish' && 'publish' || inputs.mode == 'test' && 'test' || '' }}
+      APPROVED_IDS: ${{ inputs.approved_ids || '' }}
 
-          if git diff --cached --quiet; then
-            echo 'No RSS changes to commit.'
-            exit 0
-          fi
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
 
-          git commit -m 'Update violation search RSS feed'
-          git pull --rebase
-          git push
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install dependencies
+        run: python -m pip install requests beautifulsoup4
+
+      - name: Collect documents for feed update
+        env:
+          USERNAME: ${{ secrets.USERNAME }}
+          PASSWORD: ${{ secrets.PASSWORD }}
+        run: python ViolationSearch.py --collect "$RUNNER_TEMP/nov-search.json"
+
+      - name: Apply to the latest RSS and push
+        run: bash .github/scripts/update-violation-feed.sh "$RUNNER_TEMP/nov-search.json"

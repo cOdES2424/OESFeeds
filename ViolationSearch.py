@@ -1,11 +1,17 @@
+import argparse
 import hashlib
+import json
 import os
 import re
+import subprocess
+import tempfile
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
-from datetime import date, datetime, timedelta, timezone
-from urllib.parse import urljoin
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
+from pathlib import Path
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 import requests
 from bs4 import BeautifulSoup
@@ -22,21 +28,6 @@ EMPTY_PAGE_RETRIES = 2
 REQUEST_FAILURE_RETRIES = 3
 MAX_CONSECUTIVE_EMPTY_PAGES = 3
 
-TEST_DATE_RAW = os.getenv("TEST_DATE", "").strip()
-TEST_MODE = bool(TEST_DATE_RAW)
-
-STATS = {
-    "pages_requested": 0,
-    "valid_table_pages": 0,
-    "rows_examined": 0,
-    "matching_rows": 0,
-    "duplicates_removed": 0,
-    "request_retries": 0,
-    "blank_page_retries": 0,
-    "skipped_pages": 0,
-}
-
-
 def parse_search_date(value):
     """Accept MM/DD/YYYY or YYYY-MM-DD and return a date."""
     value = value.strip()
@@ -48,12 +39,6 @@ def parse_search_date(value):
     raise ValueError(
         f"Invalid TEST_DATE {value!r}. Use MM/DD/YYYY or YYYY-MM-DD."
     )
-
-
-def get_search_date():
-    if TEST_MODE:
-        return parse_search_date(TEST_DATE_RAW)
-    return datetime.now().date() - timedelta(days=15)
 
 
 def login(session):
@@ -76,7 +61,7 @@ def login(session):
         if name:
             login_data[name] = hidden_input.get("value", "")
 
-    print(f"Submitting OCC login for user: {username!r}", flush=True)
+    print("Submitting OCC login", flush=True)
     response = session.post(LOGIN_URL, data=login_data, timeout=(20, 90))
     response.raise_for_status()
 
@@ -84,17 +69,9 @@ def login(session):
     password_field = response_soup.find("input", {"type": "password"})
     still_on_login_url = "/Account/Login" in response.url
     if still_on_login_url or password_field is not None:
-        validation = response_soup.select_one(
-            ".validation-summary-errors, .text-danger"
-        )
-        detail = (
-            validation.get_text(" ", strip=True)
-            if validation
-            else "The login form was returned."
-        )
-        raise ValueError(f"Login failed: {detail}")
+        raise ValueError("OCC login failed")
 
-    print(f"Logged in successfully; redirected to {response.url}", flush=True)
+    print("Logged in successfully", flush=True)
     return session
 
 
@@ -111,7 +88,6 @@ def build_search_url(search_date, page_number):
 
 def request_search_page(session, search_date, page_number, attempt):
     url = build_search_url(search_date, page_number)
-    STATS["pages_requested"] += 1
     print(f"Navigating to page {page_number} (attempt {attempt})", flush=True)
 
     try:
@@ -156,363 +132,463 @@ def request_search_page(session, search_date, page_number, attempt):
     return response
 
 
-def parse_search_page(response, page_number):
+RESULTS_FOUND = "Results found"
+NO_MATCHES = "No matches"
+UNVERIFIED_EMPTY = "Unverified empty"
+INCOMPLETE = "Incomplete search"
+RETENTION = timedelta(hours=72)
+MAX_ITEMS = 200
+FEED_NS = "urn:oesfeeds:violation-search:1"
+DISCOVERED = f"{{{FEED_NS}}}firstDiscovered"
+OVERFLOW = f"{{{FEED_NS}}}overflowDiscovery"
+OVERFLOW_KEY = "overflow:"
+ET.register_namespace("oes", FEED_NS)
+ROOT = Path(__file__).resolve().parent
+
+
+def search_dates(test_date="", start="", end=""):
+    if test_date and (start or end):
+        raise ValueError("Use a single test date or a start and end date.")
+    if test_date:
+        return [parse_search_date(test_date)]
+    if start or end:
+        if not start or not end:
+            raise ValueError("A date range requires both dates.")
+        first, last = map(parse_search_date, (start, end))
+        if first > last:
+            raise ValueError("The start date must be on or before the end date.")
+        return [first + timedelta(days=offset) for offset in range((last - first).days + 1)]
+    return [datetime.now(timezone.utc).date() - timedelta(days=15)]
+
+
+def pagination_metadata(soup, page):
+    """Use explicit page counters when present. Links alone do not prove an end."""
+    pager = soup.select_one(".pagination, .pager, [aria-label='Pagination']")
+    if not pager:
+        return None
+    counter = re.search(r"\bpage\s+(\d+)\s+of\s+(\d+)\b", pager.get_text(" ", strip=True), re.I)
+    if counter:
+        position, total = map(int, counter.groups())
+        if position != page + 1 or position > total:
+            raise ValueError("Portal page counter disagrees with the request.")
+        return total
+    active = pager.select_one(".active a[href], a[aria-current='page'][href]")
+    if active:
+        numbers = parse_qs(urlsplit(active["href"]).query).get("pageNumber")
+        if numbers and numbers != [str(page)]:
+            raise ValueError("Portal active page disagrees with the request.")
+    return None
+
+
+def parse_search_page(response, page):
     soup = BeautifulSoup(response.content, "html.parser")
-    table = soup.find("table", {"id": "tablePublicImagingSearchResults"})
-    print(f"Table found on page {page_number}: {table is not None}", flush=True)
-
-    if table is None:
-        return [], None
-
-    STATS["valid_table_pages"] += 1
-    tbody = table.find("tbody")
-    rows = tbody.find_all("tr", recursive=False) if tbody else []
-    row_count = len(rows)
-    STATS["rows_examined"] += row_count
-    print(f"Rows returned on page {page_number}: {row_count}", flush=True)
-
-    results = []
-    for row in rows:
+    if soup.find("input", type="password"):
+        raise ValueError("The portal returned a login form.")
+    table = soup.find("table", id="tablePublicImagingSearchResults")
+    if table is None or table.find("tbody") is None:
+        raise ValueError("Missing results table or table body.")
+    documents = []
+    for row in table.tbody.find_all("tr", recursive=False):
         columns = row.find_all("td", recursive=False)
+        if len(columns) == 1 and re.fullmatch(
+            r"no (?:records|results|documents)(?: found| to display)?\.?",
+            columns[0].get_text(" ", strip=True), re.I,
+        ):
+            continue
         if len(columns) < 6:
-            print(
-                f"Skipping unexpected row with {len(columns)} columns.",
-                flush=True,
-            )
+            raise ValueError("Unexpected document row structure.")
+        image_id, facility, description, document_date = [
+            columns[index].get_text(" ", strip=True) for index in (1, 2, 3, 5)
+        ]
+        if not image_id.isdecimal() or not description:
+            raise ValueError("Invalid document ID or description.")
+        # OCC can return documents by Creation Time. Image Date is used for RSS.
+        parse_search_date(document_date)
+        anchor = columns[0].find("a", href=True)
+        if not anchor:
+            raise ValueError("Document link missing.")
+        documents.append({
+            "id": image_id, "facility_id": facility, "description": description,
+            "date": document_date, "link": urljoin(response.url, anchor["href"]),
+        })
+    return documents, pagination_metadata(soup, page)
+
+
+def fetch_page(session, search_date, page):
+    request_failures = blanks = attempt = 0
+    while True:
+        attempt += 1
+        try:
+            response = request_search_page(session, search_date, page, attempt)
+            if response is None:
+                raise ValueError("Document page request failed.")
+            documents, total = parse_search_page(response, page)
+        except (requests.RequestException, ValueError) as exc:
+            request_failures += 1
+            print(f"Page {page} failed validation or retrieval ({type(exc).__name__}).", flush=True)
+            if request_failures > REQUEST_FAILURE_RETRIES:
+                return None, None
+            time.sleep(min(10 * request_failures, 30))
             continue
-
-        description = columns[3].get_text(" ", strip=True)
-        if not any(keyword in description.upper() for keyword in KEYWORDS):
-            continue
-
-        details_anchor = columns[0].find("a", href=True)
-        details_url = (
-            urljoin(response.url, details_anchor["href"])
-            if details_anchor
-            else response.url
-        )
-
-        results.append(
-            {
-                "id": columns[1].get_text(" ", strip=True),
-                "facility_id": columns[2].get_text(" ", strip=True),
-                "description": description,
-                "date": columns[5].get_text(" ", strip=True),
-                "link": details_url,
-            }
-        )
-
-    STATS["matching_rows"] += len(results)
-    return results, row_count
+        if documents or blanks == EMPTY_PAGE_RETRIES:
+            return documents, total
+        blanks += 1
+        time.sleep(4)
 
 
 def scrape_all_pages(session, search_date):
-    all_results = []
+    records = {}
+    seen_pages = set()
     seen_ids = set()
-    consecutive_empty_pages = 0
-
+    skipped = []
+    gaps = []
+    blank_pages = []
+    issues = []
+    total_pages = None
+    terminated = False
     for page in range(MAX_PAGES):
-        page_results = []
-        row_count = None
-        blank_attempts = 0
-        request_failures = 0
-        attempt = 0
-
-        while True:
-            attempt += 1
-            response = request_search_page(session, search_date, page, attempt)
-
-            if response is None:
-                request_failures += 1
-                if request_failures > REQUEST_FAILURE_RETRIES:
-                    STATS["skipped_pages"] += 1
-                    print(
-                        f"Page {page} could not be retrieved after "
-                        f"{REQUEST_FAILURE_RETRIES + 1} attempts; skipping it "
-                        "without counting it as blank.",
-                        flush=True,
-                    )
-                    break
-
-                STATS["request_retries"] += 1
-                delay = min(10 * request_failures, 30)
-                print(
-                    f"Waiting {delay} seconds before retrying page {page} "
-                    f"after a request failure "
-                    f"({request_failures}/{REQUEST_FAILURE_RETRIES}).",
-                    flush=True,
-                )
-                time.sleep(delay)
-                continue
-
-            page_results, row_count = parse_search_page(response, page)
-
-            if row_count is None:
-                request_failures += 1
-                if request_failures > REQUEST_FAILURE_RETRIES:
-                    STATS["skipped_pages"] += 1
-                    print(
-                        f"Page {page} never returned a recognizable results table; "
-                        "skipping it without counting it as blank.",
-                        flush=True,
-                    )
-                    break
-
-                STATS["request_retries"] += 1
-                delay = min(10 * request_failures, 30)
-                print(
-                    f"Waiting {delay} seconds before retrying page {page} "
-                    "because the results table was missing.",
-                    flush=True,
-                )
-                time.sleep(delay)
-                continue
-
-            if row_count > 0:
-                break
-
-            blank_attempts += 1
-            if blank_attempts > EMPTY_PAGE_RETRIES:
-                break
-
-            STATS["blank_page_retries"] += 1
-            print(
-                f"Page {page} was blank; waiting and retrying "
-                f"({blank_attempts}/{EMPTY_PAGE_RETRIES}).",
-                flush=True,
-            )
-            time.sleep(4)
-
-        for entry in page_results:
-            if entry["id"] in seen_ids:
-                STATS["duplicates_removed"] += 1
-                continue
-            seen_ids.add(entry["id"])
-            all_results.append(entry)
-
-        if row_count is None:
-            print(
-                f"Page {page} was skipped; blank-page counter remains at "
-                f"{consecutive_empty_pages}.",
-                flush=True,
-            )
-        elif row_count == 0:
-            consecutive_empty_pages += 1
-            print(
-                f"Page {page} remained blank after retries. Consecutive blank "
-                f"pages: {consecutive_empty_pages}/"
-                f"{MAX_CONSECUTIVE_EMPTY_PAGES}",
-                flush=True,
-            )
-            if consecutive_empty_pages >= MAX_CONSECUTIVE_EMPTY_PAGES:
-                print("Blank-page threshold reached; stopping pagination.", flush=True)
+        if page:
+            time.sleep(2)
+        documents, advertised_total = fetch_page(session, search_date, page)
+        if advertised_total is not None:
+            if total_pages is not None and total_pages != advertised_total:
+                issues.append("Page count changed during the search.")
+            total_pages = advertised_total
+        if documents is None:
+            skipped.append(page)
+            blank_pages.clear()
+        elif not documents:
+            blank_pages.append(page)
+            if total_pages is None and len(blank_pages) >= MAX_CONSECUTIVE_EMPTY_PAGES:
+                terminated = True
                 break
         else:
-            consecutive_empty_pages = 0
+            gaps.extend(blank_pages)
+            blank_pages.clear()
+            signature = frozenset(entry["id"] for entry in documents)
+            if signature in seen_pages:
+                issues.append(f"Portal repeated a document page at index {page}.")
+                break
+            seen_pages.add(signature)
+            seen_ids.update(signature)
+            for entry in documents:
+                if any(keyword in entry["description"].upper() for keyword in KEYWORDS):
+                    records.setdefault(entry["id"], entry)
+        if total_pages is not None and page + 1 >= total_pages:
+            gaps.extend(blank_pages if seen_ids else [])
+            terminated = True
+            break
 
-        time.sleep(2)
-
-    return all_results
-
-
-def parse_entry_date(value):
-    for fmt in ("%Y-%m-%d", "%m/%d/%Y"):
-        try:
-            return datetime.strptime(value, fmt).replace(tzinfo=timezone.utc)
-        except ValueError:
-            pass
-    print(
-        f"Warning: could not parse document date {value!r}; using current time.",
-        flush=True,
-    )
-    return datetime.now(timezone.utc)
-
-
-def read_previous_status_dates(feed_path):
-    if not os.path.exists(feed_path):
-        return set()
-
-    try:
-        root = ET.parse(feed_path).getroot()
-    except (ET.ParseError, OSError) as exc:
-        print(f"Could not read prior RSS status: {exc}", flush=True)
-        return set()
-
-    for item in root.findall("./channel/item"):
-        guid = item.findtext("guid", default="").strip()
-        if guid != STATUS_GUID:
-            continue
-
-        description = item.findtext("description", default="")
-        return {
-            datetime.strptime(value, "%Y-%m-%d").date()
-            for value in re.findall(r"\b\d{4}-\d{2}-\d{2}\b", description)
-        }
-
-    return set()
+    if not terminated and not issues:
+        issues.append("Page limit reached without evidence of the end.")
+    if skipped:
+        issues.append(f"Skipped page indices: {skipped}.")
+    if gaps:
+        issues.append(f"Blank pages within the result sequence: {gaps}.")
+    if issues:
+        outcome = INCOMPLETE
+    elif not seen_ids:
+        outcome = UNVERIFIED_EMPTY
+    else:
+        outcome = RESULTS_FOUND if records else NO_MATCHES
+    return {
+        "date": search_date.isoformat(), "outcome": outcome, "unique_rows": len(seen_ids),
+        "issues": issues, "completion_basis": (
+            "explicit page counter" if terminated and total_pages is not None else
+            "retried trailing blank pages" if terminated else "none"
+        ), "records": list(records.values()),
+    }
 
 
-def format_date_ranges(dates):
-    ordered = sorted(dates)
-    if not ordered:
-        return ""
-
-    ranges = []
-    start = previous = ordered[0]
-
-    for current in ordered[1:]:
-        if current == previous + timedelta(days=1):
-            previous = current
-            continue
-        ranges.append((start, previous))
-        start = previous = current
-
-    ranges.append((start, previous))
-
-    formatted = []
-    for range_start, range_end in ranges:
-        if range_start == range_end:
-            formatted.append(range_start.strftime("%B %-d, %Y"))
-        elif range_start.year == range_end.year and range_start.month == range_end.month:
-            formatted.append(
-                f"{range_start.strftime('%B')} {range_start.day}–"
-                f"{range_end.day}, {range_end.year}"
-            )
-        else:
-            formatted.append(
-                f"{range_start.strftime('%B %-d, %Y')}–"
-                f"{range_end.strftime('%B %-d, %Y')}"
-            )
-    return "; ".join(formatted)
+def document_identity(item):
+    guid = item.findtext("guid", "").strip()
+    match = re.match(r"^(\d+) - ", item.findtext("title", ""))
+    return (match[1] if match else "", guid)
 
 
-def add_result_item(channel, entry):
+def document_guid(entry):
+    return hashlib.md5(document_title(entry).encode()).hexdigest()
+
+
+def document_title(entry):
+    return f"{entry['id']} - {entry['description']} - {entry['date']}"
+
+
+def git_history(revision="HEAD"):
+    """Read only existing Git snapshots; no separate ever-growing publication log."""
+    commits = subprocess.check_output(
+        ["git", "log", "--first-parent", "--reverse", "--format=%H %cI", revision,
+         "--", FEED_FILENAME], cwd=ROOT, text=True,
+    ).splitlines()
+    if not commits:
+        return {}
+    revisions = [line.split() for line in commits]
+    with tempfile.TemporaryFile() as queries:
+        queries.write("".join(f"{sha}:{FEED_FILENAME}\n" for sha, _ in revisions).encode())
+        queries.seek(0)
+        with subprocess.Popen(
+            ["git", "cat-file", "--batch"], cwd=ROOT, stdin=queries, stdout=subprocess.PIPE,
+        ) as process:
+            evidence = {}
+            for sha, timestamp in revisions:
+                header = process.stdout.readline().split()
+                if header[-1:] == [b"missing"]:
+                    continue
+                if len(header) != 3 or header[1] != b"blob":
+                    raise RuntimeError("Could not read RSS Git history.")
+                payload = process.stdout.read(int(header[2]))
+                process.stdout.read(1)
+                try:
+                    root = ET.fromstring(payload)
+                except ET.ParseError:
+                    print(f"Unreadable historical RSS XML at {sha}.", flush=True)
+                    # Legacy snapshots may be malformed. Recognize only unambiguous identity.
+                    for item in re.findall(rb"<item>.*?</item>", payload, re.S):
+                        match = re.search(rb"<title>(\d+) - ", item)
+                        if match:
+                            evidence.setdefault(match[1].decode(), {"commit": sha, "at": timestamp, "source": "historical title"})
+                    continue
+                for receipt in root.findall(f"./channel/{OVERFLOW}"):
+                    evidence.setdefault(OVERFLOW_KEY + receipt.attrib["id"], receipt.text)
+                for item in root.findall("./channel/item"):
+                    image_id, guid = document_identity(item)
+                    if guid == STATUS_GUID:
+                        timestamp = item.findtext("pubDate")
+                        if timestamp:
+                            evidence[STATUS_GUID] = timestamp
+                        continue
+                    for key in (image_id, guid):
+                        if key:
+                            evidence.setdefault(key, {"commit": sha, "at": timestamp, "source": "historical RSS"})
+            if process.wait():
+                raise RuntimeError("Could not finish reading RSS Git history.")
+    return evidence
+
+
+def prior_publication(entry, history):
+    return history.get(entry["id"]) or history.get(document_guid(entry))
+
+
+def rss_item(channel, entry, discovered):
     item = ET.SubElement(channel, "item")
-    text = f"{entry['id']} - {entry['description']} - {entry['date']}"
-    ET.SubElement(item, "title").text = text
+    title = document_title(entry)
+    ET.SubElement(item, "title").text = title
     ET.SubElement(item, "link").text = entry["link"]
-    ET.SubElement(item, "description").text = text
-    guid = hashlib.md5(text.encode()).hexdigest()
-    ET.SubElement(item, "guid", isPermaLink="false").text = guid
-    ET.SubElement(item, "pubDate").text = parse_entry_date(entry["date"]).strftime(
-        "%a, %d %b %Y %H:%M:%S %z"
+    ET.SubElement(item, "description").text = title
+    ET.SubElement(item, "guid", isPermaLink="false").text = document_guid(entry)
+    document_date = parse_search_date(entry["date"])
+    ET.SubElement(item, "pubDate").text = format_datetime(
+        datetime.combine(document_date, datetime.min.time(), tzinfo=timezone.utc)
     )
+    ET.SubElement(item, DISCOVERED).text = discovered.isoformat()
+    return item
 
 
-def add_status_item(channel, checked_dates):
-    date_ranges = format_date_ranges(checked_dates)
-    iso_dates = ", ".join(value.isoformat() for value in sorted(checked_dates))
-
-    item = ET.SubElement(channel, "item")
-    ET.SubElement(item, "title").text = (
-        "Status: OCC database accessed successfully — no new violation records"
-    )
-    ET.SubElement(item, "link").text = SEARCH_URL
-    ET.SubElement(item, "description").text = (
-        "The OCC database was successfully accessed, but no NOV, NOCR, or SOR "
-        f"records were found for: {date_ranges}.\n\n"
-        f"Checked dates: {iso_dates}"
-    )
-    ET.SubElement(item, "guid", isPermaLink="false").text = STATUS_GUID
-    ET.SubElement(item, "pubDate").text = datetime.now(timezone.utc).strftime(
-        "%a, %d %b %Y %H:%M:%S %z"
-    )
+def status_description(summaries):
+    keywords = ", ".join(KEYWORDS)
+    lines = [f"Search keywords: {keywords}."]
+    for summary in summaries:
+        outcome = summary["outcome"]
+        lines.append(f"{summary['date']} — {outcome}. {len(summary['records'])} matching documents retrieved; "
+                     f"{summary['unique_rows']} unique document rows examined.")
+        if outcome in (INCOMPLETE, UNVERIFIED_EMPTY):
+            lines.append("The search could not establish whether more matching documents exist.")
+        else:
+            lines.append(f"Pagination evidence: {summary['completion_basis']}.")
+        lines.extend(summary["issues"])
+    return "\n".join(lines)
 
 
-def write_feed(feed_path, results, search_date):
+def write_feed(feed_path, summaries, history, now, approved_ids=None):
+    feed_path = Path(feed_path)
+    previous = ET.parse(feed_path).getroot()
+    if previous.tag != "rss" or previous.find("channel") is None:
+        raise ValueError("Current feed is missing its RSS channel.")
     rss = ET.Element("rss", version="2.0")
     channel = ET.SubElement(rss, "channel")
     ET.SubElement(channel, "title").text = "Violation Search Feed"
     ET.SubElement(channel, "link").text = SEARCH_URL
-    ET.SubElement(channel, "description").text = (
-        "Feed of violations from the Oklahoma Corporation Commission"
-    )
+    ET.SubElement(channel, "description").text = "Feed of violations from the Oklahoma Corporation Commission"
     ET.SubElement(channel, "language").text = "en-US"
-    ET.SubElement(channel, "lastBuildDate").text = datetime.now(
-        timezone.utc
-    ).strftime("%a, %d %b %Y %H:%M:%S %z")
+    build_date = ET.SubElement(channel, "lastBuildDate")
+    build_date.text = previous.findtext("./channel/lastBuildDate")
 
-    if results:
-        for entry in results:
-            add_result_item(channel, entry)
-    else:
-        checked_dates = read_previous_status_dates(feed_path)
-        checked_dates.add(search_date)
-        add_status_item(channel, checked_dates)
+    candidates = []
+    seen = set()
+    overflow = {
+        receipt.attrib["id"]: datetime.fromisoformat(receipt.text)
+        for receipt in previous.findall(f"./channel/{OVERFLOW}")
+    }
+    previous_status = None
+    for item in previous.findall("./channel/item"):
+        image_id, guid = document_identity(item)
+        if guid == STATUS_GUID:
+            previous_status = item
+            continue
+        if not guid or image_id in seen or guid in seen:
+            continue
+        seen.update(key for key in (image_id, guid) if key)
+        stored = item.findtext(DISCOVERED)
+        evidence = history.get(image_id) or history.get(guid)
+        discovered = datetime.fromisoformat(stored or evidence["at"]) if stored or evidence else now
+        if discovered > now - RETENTION:
+            if stored is None:
+                ET.SubElement(item, DISCOVERED).text = discovered.isoformat()
+            candidates.append((discovered, item))
+
+    if approved_ids is not None:
+        eligible = {
+            entry["id"] for summary in summaries if summary["outcome"] == RESULTS_FOUND
+            for entry in summary["records"]
+        }
+        if approved_ids - eligible:
+            raise ValueError("Approved IDs were not all retrieved on complete searches; no feed written.")
+    added = 0
+    for summary in summaries:
+        for entry in summary["records"]:
+            image_id = entry["id"]
+            if approved_ids is not None and (image_id not in approved_ids or summary["outcome"] != RESULTS_FOUND):
+                continue
+            guid = document_guid(entry)
+            if image_id in seen or guid in seen or prior_publication(entry, history):
+                continue
+            first = overflow.get(image_id)
+            if first is None:
+                timestamp = history.get(OVERFLOW_KEY + image_id)
+                first = datetime.fromisoformat(timestamp) if timestamp else now
+            if first <= now - RETENTION:
+                continue
+            seen.update((image_id, guid))
+            candidates.append((first, rss_item(ET.Element("items"), entry, first)))
+            added += 1
+
+    if approved_ids is not None and not added:
+        print("No approved unpublished documents remain eligible for the feed.", flush=True)
+        return
+    ranked = sorted(candidates, key=lambda candidate: candidate[0], reverse=True)
+    for _, item in ranked[:MAX_ITEMS]:
+        overflow.pop(document_identity(item)[0], None)
+        channel.append(item)
+    for first, item in ranked[MAX_ITEMS:]:
+        image_id, guid = document_identity(item)
+        if image_id and image_id not in history and guid not in history:
+            overflow[image_id] = first
+    for image_id, first in sorted(overflow.items()):
+        if first > now - RETENTION:
+            ET.SubElement(channel, OVERFLOW, id=image_id).text = first.isoformat()
+    status = ET.SubElement(channel, "item")
+    ET.SubElement(status, "title").text = "Status: OCC search"
+    ET.SubElement(status, "link").text = SEARCH_URL
+    ET.SubElement(status, "description").text = status_description(summaries)
+    ET.SubElement(status, "guid", isPermaLink="false").text = STATUS_GUID
+    # Keep the status identity and publication timestamp stable across updates.
+    status_date = (
+        previous_status.findtext("pubDate") if previous_status is not None
+        else history.get(STATUS_GUID)
+    )
+    if status_date:
+        ET.SubElement(status, "pubDate").text = status_date
 
     tree = ET.ElementTree(rss)
     ET.indent(tree, space="  ")
-    tree.write(feed_path, encoding="utf-8", xml_declaration=True)
-    print(f"RSS feed generated successfully at {feed_path}", flush=True)
+    ET.indent(previous, space="  ")
+    if ET.tostring(previous) == ET.tostring(rss):
+        return
+    build_date.text = format_datetime(now)
+    with tempfile.NamedTemporaryFile(dir=feed_path.parent, delete=False) as output:
+        temporary_path = Path(output.name)
+        try:
+            tree.write(output, encoding="utf-8", xml_declaration=True)
+            output.close()
+            temporary_path.chmod(feed_path.stat().st_mode & 0o777)
+            temporary_path.replace(feed_path)
+        finally:
+            temporary_path.unlink(missing_ok=True)
 
 
-def print_test_results(results, search_date):
-    print("\n" + "=" * 64, flush=True)
-    print("TEST MODE — RSS FILE WILL NOT BE MODIFIED", flush=True)
-    print(f"Date searched: {search_date.strftime('%m/%d/%Y')}", flush=True)
-    print(f"Matching records found: {len(results)}", flush=True)
+def collect_searches(dates):
+    with requests.Session() as session:
+        try:
+            login(session)
+        except (requests.RequestException, ValueError) as exc:
+            return [{
+                "date": day.isoformat(), "outcome": INCOMPLETE, "unique_rows": 0,
+                "issues": [f"OCC authentication failed ({type(exc).__name__})."],
+                "completion_basis": "none", "records": [],
+            } for day in dates]
 
-    if results:
-        for entry in results:
-            print("-" * 64, flush=True)
-            print(f"Image ID:     {entry['id']}", flush=True)
-            print(f"Facility ID:  {entry['facility_id']}", flush=True)
-            print(f"Description:  {entry['description']}", flush=True)
-            print(f"Image date:   {entry['date']}", flush=True)
-            print(f"Details link: {entry['link']}", flush=True)
-    else:
-        print("No matching NOV, NOCR, or SOR records were found.", flush=True)
-
-    print("=" * 64 + "\n", flush=True)
+        summaries = []
+        for index, day in enumerate(dates):
+            if index:
+                time.sleep(10)
+            print(f"Searching {day.isoformat()}", flush=True)
+            summaries.append(scrape_all_pages(session, day))
+        return summaries
 
 
-def print_summary(results, search_date, elapsed_seconds):
-    print("\n" + "=" * 48, flush=True)
-    print("RUN SUMMARY", flush=True)
-    print(f"Mode:                 {'TEST' if TEST_MODE else 'PRODUCTION'}", flush=True)
-    print(f"Date searched:        {search_date.strftime('%m/%d/%Y')}", flush=True)
-    print(f"Page requests:        {STATS['pages_requested']}", flush=True)
-    print(f"Valid table pages:    {STATS['valid_table_pages']}", flush=True)
-    print(f"Rows examined:        {STATS['rows_examined']}", flush=True)
-    print(f"Matching rows:        {STATS['matching_rows']}", flush=True)
-    print(f"Duplicates removed:   {STATS['duplicates_removed']}", flush=True)
-    print(f"Request retries:      {STATS['request_retries']}", flush=True)
-    print(f"Blank-page retries:   {STATS['blank_page_retries']}", flush=True)
-    print(f"Pages skipped:        {STATS['skipped_pages']}", flush=True)
-    print(f"Unique feed results:  {len(results)}", flush=True)
-    print(f"Elapsed seconds:      {elapsed_seconds:.1f}", flush=True)
-    print("=" * 48, flush=True)
+def recovery_manifest(summaries, history, feed_path):
+    evidence = dict(history)
+    for item in ET.parse(feed_path).getroot().findall("./channel/item"):
+        image_id, guid = document_identity(item)
+        if guid == STATUS_GUID:
+            continue
+        for key in (image_id, guid):
+            if key:
+                evidence.setdefault(key, {"source": "current RSS"})
+    documents = {}
+    for summary in summaries:
+        for entry in summary["records"]:
+            record = documents.setdefault(entry["id"], {
+                **entry, "guid": document_guid(entry), "prior_publication": prior_publication(entry, evidence),
+                "searches": [],
+            })
+            record["searches"].append({"date": summary["date"], "outcome": summary["outcome"]})
+    return {"dates": [{key: value for key, value in summary.items() if key != "records"}
+                      for summary in summaries], "documents": list(documents.values())}
 
 
 def main():
-    started = time.monotonic()
-    search_date = get_search_date()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--collect", type=Path, help="Save results for a later feed transaction.")
+    parser.add_argument("--apply", type=Path, help="Apply saved results to the current feed snapshot.")
+    parser.add_argument("--manifest", type=Path, help="Write a read-only recovery report.")
+    args = parser.parse_args()
+    test_date, start, end = (os.getenv(key, "").strip() for key in ("TEST_DATE", "START_DATE", "END_DATE"))
+    dates = search_dates(test_date, start, end)
+    explicit_dates = bool(test_date or start)
+    mode = os.getenv("SEARCH_MODE", "")
+    approved_ids = None
+    if mode == "publish":
+        approved_ids = set(re.split(r"[\s,]+", os.getenv("APPROVED_IDS", "").strip()))
+        if not explicit_dates or any(not value.isdecimal() for value in approved_ids):
+            parser.error("Historical publishing requires explicit dates and a list of approved document IDs.")
+        if len(approved_ids) > MAX_ITEMS:
+            parser.error("Publish no more than 200 approved documents per batch.")
+    elif mode not in ("", "test") or (mode == "test" and not explicit_dates):
+        parser.error("Test mode requires explicit dates.")
 
-    print(
-        f"Starting {'test' if TEST_MODE else 'production'} search for "
-        f"{search_date.strftime('%m/%d/%Y')}",
-        flush=True,
-    )
-
-    session = requests.Session()
-    login(session)
-    results = scrape_all_pages(session, search_date)
-
-    # A no-results statement is only trustworthy if the portal returned at
-    # least one recognizable results table during the run.
-    if STATS["valid_table_pages"] == 0:
-        raise RuntimeError(
-            "The OCC portal never returned a recognizable results table. "
-            "The RSS feed was not modified."
-        )
-
-    if TEST_MODE:
-        print_test_results(results, search_date)
+    read_only = explicit_dates and approved_ids is None
+    if read_only and args.apply:
+        parser.error("Read-only searches cannot apply results.")
+    feed_path = ROOT / FEED_FILENAME
+    if args.apply:
+        summaries = json.loads(args.apply.read_text())
+        if explicit_dates and [summary["date"] for summary in summaries] != [day.isoformat() for day in dates]:
+            parser.error("Collected results differ from the approved dates.")
     else:
-        feed_path = os.path.join(os.path.dirname(__file__), FEED_FILENAME)
-        write_feed(feed_path, results, search_date)
-
-    print_summary(results, search_date, time.monotonic() - started)
+        summaries = collect_searches(dates)
+        print(status_description(summaries), flush=True)
+    if args.collect:
+        args.collect.write_text(json.dumps(summaries))
+    if args.manifest or read_only:
+        history = git_history(os.getenv("HISTORY_REF", "HEAD"))
+        manifest = recovery_manifest(summaries, history, feed_path)
+        if args.manifest:
+            args.manifest.write_text(json.dumps(manifest, indent=2) + "\n")
+        else:
+            print(json.dumps(manifest, indent=2), flush=True)
+    if not read_only and not args.collect:
+        write_feed(feed_path, summaries, git_history(), datetime.now(timezone.utc), approved_ids)
 
 
 if __name__ == "__main__":
