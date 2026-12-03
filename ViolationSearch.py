@@ -384,7 +384,7 @@ def rss_item(channel, entry, discovered):
     return item
 
 
-def status_description(summaries):
+def diagnostic_description(summaries):
     keywords = ", ".join(KEYWORDS)
     lines = [f"Search keywords: {keywords}."]
     for summary in summaries:
@@ -397,6 +397,38 @@ def status_description(summaries):
             lines.append(f"Pagination evidence: {summary['completion_basis']}.")
         lines.extend(summary["issues"])
     return "\n".join(lines)
+
+
+def subscriber_status(summaries, published_by_date):
+    paragraphs = []
+    for summary in summaries:
+        day = datetime.fromisoformat(summary["date"]).date()
+        date_label = f"{day:%B} {day.day}, {day.year}"
+        matched = len(summary["records"])
+        added = published_by_date.get(summary["date"], 0)
+        outcome = summary["outcome"]
+        sentences = [f"Search for {date_label}."]
+        if outcome == UNVERIFIED_EMPTY:
+            sentences.append(
+                "The Oklahoma Corporation Commission (OCC) search returned no documents. "
+                "The OCC search sometimes returns empty results even when documents are available, "
+                "so we could not confirm whether any matching documents were available."
+            )
+        elif outcome == INCOMPLETE:
+            sentences.append("We could not complete the OCC search. Additional matching documents may be available.")
+        elif outcome == NO_MATCHES:
+            sentences.append("The documents returned by OCC did not match the feed’s search criteria.")
+
+        if matched:
+            noun, verb = ("document", "was") if matched == 1 else ("documents", "were")
+            sentences.append(f"{matched} matching {noun} {verb} retrieved.")
+        if added:
+            noun, verb = ("document", "was") if added == 1 else ("documents", "were")
+            sentences.append(f"{added} new {noun} {verb} added to the feed.")
+        else:
+            sentences.append("No new documents were added to the feed.")
+        paragraphs.append(" ".join(sentences))
+    return "\n\n".join(paragraphs)
 
 
 def write_feed(feed_path, summaries, history, now, approved_ids=None):
@@ -443,7 +475,7 @@ def write_feed(feed_path, summaries, history, now, approved_ids=None):
         }
         if approved_ids - eligible:
             raise ValueError("Approved IDs were not all retrieved on complete searches; no feed written.")
-    added = 0
+    candidate_dates = {}
     for summary in summaries:
         for entry in summary["records"]:
             image_id = entry["id"]
@@ -460,14 +492,19 @@ def write_feed(feed_path, summaries, history, now, approved_ids=None):
                 continue
             seen.update((image_id, guid))
             candidates.append((first, rss_item(ET.Element("items"), entry, first)))
-            added += 1
+            candidate_dates[image_id] = summary["date"]
 
-    if approved_ids is not None and not added:
+    if approved_ids is not None and not candidate_dates:
         print("No approved unpublished documents remain eligible for the feed.", flush=True)
         return
     ranked = sorted(candidates, key=lambda candidate: candidate[0], reverse=True)
+    published_by_date = {}
     for _, item in ranked[:MAX_ITEMS]:
-        overflow.pop(document_identity(item)[0], None)
+        image_id, _ = document_identity(item)
+        overflow.pop(image_id, None)
+        if image_id in candidate_dates:
+            search_day = candidate_dates[image_id]
+            published_by_date[search_day] = published_by_date.get(search_day, 0) + 1
         channel.append(item)
     for first, item in ranked[MAX_ITEMS:]:
         image_id, guid = document_identity(item)
@@ -476,10 +513,11 @@ def write_feed(feed_path, summaries, history, now, approved_ids=None):
     for image_id, first in sorted(overflow.items()):
         if first > now - RETENTION:
             ET.SubElement(channel, OVERFLOW, id=image_id).text = first.isoformat()
+    print(f"New RSS document items added by search date: {published_by_date}", flush=True)
     status = ET.SubElement(channel, "item")
-    ET.SubElement(status, "title").text = "Status: OCC search"
+    ET.SubElement(status, "title").text = "OCC Violation Feed — Search Status"
     ET.SubElement(status, "link").text = SEARCH_URL
-    ET.SubElement(status, "description").text = status_description(summaries)
+    ET.SubElement(status, "description").text = subscriber_status(summaries, published_by_date)
     ET.SubElement(status, "guid", isPermaLink="false").text = STATUS_GUID
     # Keep the status identity and publication timestamp stable across updates.
     status_date = (
@@ -577,7 +615,7 @@ def main():
             parser.error("Collected results differ from the approved dates.")
     else:
         summaries = collect_searches(dates)
-        print(status_description(summaries), flush=True)
+        print(diagnostic_description(summaries), flush=True)
     if args.collect:
         args.collect.write_text(json.dumps(summaries))
     if args.manifest or read_only:

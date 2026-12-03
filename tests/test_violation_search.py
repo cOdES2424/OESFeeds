@@ -151,8 +151,11 @@ class FeedTests(unittest.TestCase):
             self.assertEqual(current.findtext("pubDate"), "Tue, 17 Nov 2026 00:00:00 +0000")
             all_items = ET.parse(self.path).findall("./channel/item")
             self.assertEqual(sum(item.findtext("guid") == nov.STATUS_GUID for item in all_items), 1)
-            self.assertIn(outcome, all_items[-1].findtext("description"))
-            self.assertTrue(all(keyword in all_items[-1].findtext("description") for keyword in nov.KEYWORDS))
+            description = all_items[-1].findtext("description")
+            expected = "sometimes returns empty results" if outcome == nov.UNVERIFIED_EMPTY else "could not complete"
+            self.assertIn(expected, description)
+            self.assertNotIn(outcome, description)
+            self.assertIn(outcome, nov.diagnostic_description([summary(records, outcome)]))
         nov.write_feed(self.path, [summary([entry])], {}, NOW + timedelta(hours=72))
         self.assertEqual(self.documents(), [])
         nov.write_feed(self.path, [summary([entry])], {"1": {"at": NOW.isoformat()}},
@@ -173,6 +176,11 @@ class FeedTests(unittest.TestCase):
     def test_status_updates_without_republishing_or_churning_the_feed(self):
         legacy_date = "Wed, 02 Dec 2026 10:01:46 +0000"
         history = {nov.STATUS_GUID: legacy_date}
+        self.path.write_text(
+            '<rss version="2.0"><channel><item><title>Status: OCC search</title>'
+            f'<guid isPermaLink="false">{nov.STATUS_GUID}</guid><pubDate>{legacy_date}</pubDate>'
+            '</item></channel></rss>'
+        )
         initial = [summary([], nov.UNVERIFIED_EMPTY)]
         nov.write_feed(self.path, initial, history, NOW)
         first = self.path.read_bytes()
@@ -184,7 +192,10 @@ class FeedTests(unittest.TestCase):
         for field in ("guid", "title", "link", "pubDate"):
             self.assertEqual(initial_item.findtext(field), updated_item.findtext(field))
         self.assertEqual(updated_item.findtext("pubDate"), legacy_date)
-        self.assertIn(nov.INCOMPLETE, updated_item.findtext("description"))
+        self.assertEqual(updated_item.findtext("title"), "OCC Violation Feed — Search Status")
+        self.assertEqual(updated_item.findtext("guid"), nov.STATUS_GUID)
+        self.assertIn("could not complete", updated_item.findtext("description"))
+        self.assertIn("November 17, 2026", updated_item.findtext("description"))
         self.assertNotEqual(self.path.read_bytes(), first)
 
     def test_brand_new_status_does_not_get_a_publication_date(self):
@@ -202,6 +213,33 @@ class FeedTests(unittest.TestCase):
         history = {key: {"at": (NOW - timedelta(hours=73)).isoformat()} for key in ("1", "2")}
         nov.write_feed(self.path, [summary([latest, old])], history, NOW)
         self.assertEqual(self.documents(), [])
+
+    def test_repeated_search_counts_matches_and_only_new_published_items(self):
+        def description():
+            return ET.parse(self.path).findall("./channel/item")[-1].findtext("description")
+
+        search = [summary([record(1), record(2), record(3)])]
+        history = {"3": {"at": NOW.isoformat()}}
+        with patch.object(nov, "MAX_ITEMS", 1):
+            nov.write_feed(self.path, search, history, NOW)
+            self.assertIn("3 matching documents were retrieved.", description())
+            self.assertIn("1 new document was added to the feed.", description())
+            original = self.documents()[0]
+            nov.write_feed(self.path, search, history, NOW + timedelta(hours=4))
+            self.assertIn("3 matching documents were retrieved.", description())
+            self.assertIn("No new documents were added to the feed.", description())
+            stable = self.path.read_bytes()
+            nov.write_feed(self.path, search, history, NOW + timedelta(hours=8))
+            self.assertEqual(self.path.read_bytes(), stable)
+            self.assertEqual(len(self.documents()), 1)
+            self.assertEqual(self.documents()[0].findtext("guid"), original.findtext("guid"))
+            self.assertEqual(self.documents()[0].findtext(nov.DISCOVERED), original.findtext(nov.DISCOVERED))
+
+    def test_success_with_no_matches_uses_subscriber_language(self):
+        description = nov.subscriber_status([summary([], nov.NO_MATCHES)], {})
+        self.assertIn("did not match the feed’s search criteria", description)
+        self.assertIn("No new documents were added", description)
+        self.assertNotIn(nov.NO_MATCHES, description)
 
     def test_maximum_prioritizes_new_discoveries(self):
         nov.write_feed(self.path, [summary(record(i) for i in range(200))], {}, NOW)
@@ -267,7 +305,7 @@ class FeedTests(unittest.TestCase):
 class WorkflowTests(unittest.TestCase):
     def test_workflow_contract_and_live_rss(self):
         workflow = yaml.load((ROOT / ".github/workflows/RunViolationSearch.yml").read_text(), Loader=yaml.BaseLoader)
-        self.assertEqual([entry["cron"] for entry in workflow["on"]["schedule"]], ["0 12 * * *", "0 19 * * *"])
+        self.assertEqual([entry["cron"] for entry in workflow["on"]["schedule"]], ["17 2,6,10,14,18,22 * * *"])
         self.assertIn("test_date", workflow["on"]["workflow_dispatch"]["inputs"])
         self.assertEqual(workflow["permissions"]["contents"], "read")
         writer = workflow["jobs"]["publish-feed"]

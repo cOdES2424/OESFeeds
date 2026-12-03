@@ -24,8 +24,7 @@ on:
         description: 'Publish only. Comma- or space-separated document IDs approved by the owner.'
         type: string
   schedule:
-    - cron: '0 12 * * *'
-    - cron: '0 19 * * *'
+    - cron: '17 2,6,10,14,18,22 * * *'
 
 permissions:
   contents: read
