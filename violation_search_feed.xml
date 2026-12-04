@@ -5,7 +5,7 @@
     <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/Home</link>
     <description>Feed of violations from the Oklahoma Corporation Commission</description>
     <language>en-US</language>
-    <lastBuildDate>Thu, 03 Dec 2026 14:24:16 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 09:46:41 +0000</lastBuildDate>
     <item>
       <title>21787481 - Facility Comp/Enf NOV Followup - 2026-11-17</title>
       <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21787481?indexName=DateRange</link>
@@ -286,12 +286,10 @@
       <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
       <oes:firstDiscovered>2026-12-02T15:30:05+00:00</oes:firstDiscovered>
     </item>
-  <item>
-      <title>Status: OCC search</title>
+    <item>
+      <title>OCC Violation Feed — Search Status</title>
       <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/Home</link>
-      <description>Search keywords: NOV, NOCR, SOR, CONFIRMED RELEASE, RELEASE REPORTING.
-2026-11-18 — Unverified empty. 0 matching documents retrieved; 0 unique document rows examined.
-The search could not establish whether more matching documents exist.</description>
+      <description>Search for November 19, 2026. The Oklahoma Corporation Commission (OCC) search returned no documents. The OCC search sometimes returns empty results even when documents are available, so we could not confirm whether any matching documents were available. No new documents were added to the feed.</description>
       <guid isPermaLink="false">occ-violation-search-no-results-status</guid>
       <pubDate>Wed, 02 Dec 2026 10:01:46 +0000</pubDate>
     </item>
