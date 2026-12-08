@@ -1,15 +1,215 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0">
+<rss xmlns:oes="urn:oesfeeds:violation-search:1" version="2.0">
   <channel>
     <title>Violation Search Feed</title>
     <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/Home</link>
     <description>Feed of violations from the Oklahoma Corporation Commission</description>
     <language>en-US</language>
-    <lastBuildDate>Tue, 08 Dec 2026 07:47:36 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 22:01:38 +0000</lastBuildDate>
+    <item>
+      <title>21800445 - Facility Comp/Enf NOV Followup - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800445?indexName=DateRange</link>
+      <description>21800445 - Facility Comp/Enf NOV Followup - 2026-11-23</description>
+      <guid isPermaLink="false">c6b77efa83d887cb45950a20105e3e3a</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21800444 - Facility Comp/Enf NOV Followup - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800444?indexName=DateRange</link>
+      <description>21800444 - Facility Comp/Enf NOV Followup - 2026-11-23</description>
+      <guid isPermaLink="false">8f9e95eb5a3b2882c54b034a0dc6d21f</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21800443 - Facility Comp/Enf NOV Followup - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800443?indexName=DateRange</link>
+      <description>21800443 - Facility Comp/Enf NOV Followup - 2026-11-23</description>
+      <guid isPermaLink="false">4d86c8156834ce9cf26f53e5aba66151</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21800442 - Facility Comp/Enf NOV Followup - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800442?indexName=DateRange</link>
+      <description>21800442 - Facility Comp/Enf NOV Followup - 2026-11-23</description>
+      <guid isPermaLink="false">88e8a5dc7aacb479d03ea8a7d5bd8446</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21800441 - Facility Comp/Enf NOV Followup - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800441?indexName=DateRange</link>
+      <description>21800441 - Facility Comp/Enf NOV Followup - 2026-11-23</description>
+      <guid isPermaLink="false">db00c94668e0bb4092216123c9e30891</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21800440 - Facility Comp/Enf NOV Followup - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800440?indexName=DateRange</link>
+      <description>21800440 - Facility Comp/Enf NOV Followup - 2026-11-23</description>
+      <guid isPermaLink="false">ef0904e452ee4b7be0bd663fc9d7d8f9</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21800439 - Facility Comp/Enf NOV Followup - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800439?indexName=DateRange</link>
+      <description>21800439 - Facility Comp/Enf NOV Followup - 2026-11-23</description>
+      <guid isPermaLink="false">bff3a158747df72da644126d2fbff797</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21800438 - Facility Comp/Enf NOV Followup - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800438?indexName=DateRange</link>
+      <description>21800438 - Facility Comp/Enf NOV Followup - 2026-11-23</description>
+      <guid isPermaLink="false">33900064300022836aad6600545c68e6</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21800437 - Facility Comp/Enf NOV Followup - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800437?indexName=DateRange</link>
+      <description>21800437 - Facility Comp/Enf NOV Followup - 2026-11-23</description>
+      <guid isPermaLink="false">fbb5bcc1367274aef7af740ed5fb3e97</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21800436 - Facility Comp/Enf NOV Followup - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800436?indexName=DateRange</link>
+      <description>21800436 - Facility Comp/Enf NOV Followup - 2026-11-23</description>
+      <guid isPermaLink="false">9a63ea1413c1d24ccf001ce0357a51d5</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21800435 - Facility Comp/Enf NOV - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800435?indexName=DateRange</link>
+      <description>21800435 - Facility Comp/Enf NOV - 2026-11-23</description>
+      <guid isPermaLink="false">ef28decbd661e0cf89be5b152c1ebf12</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21800434 - Facility Comp/Enf NOV - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800434?indexName=DateRange</link>
+      <description>21800434 - Facility Comp/Enf NOV - 2026-11-23</description>
+      <guid isPermaLink="false">182ff184a0d3a720cf4aa138f5acdc16</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21800433 - Facility Comp/Enf NOV - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800433?indexName=DateRange</link>
+      <description>21800433 - Facility Comp/Enf NOV - 2026-11-23</description>
+      <guid isPermaLink="false">038d51700dd5f63407aab77b59261a74</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21800432 - Facility Comp/Enf NOV - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800432?indexName=DateRange</link>
+      <description>21800432 - Facility Comp/Enf NOV - 2026-11-23</description>
+      <guid isPermaLink="false">600b195cac171167b858267aff1a753d</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21800431 - Facility Comp/Enf NOV - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800431?indexName=DateRange</link>
+      <description>21800431 - Facility Comp/Enf NOV - 2026-11-23</description>
+      <guid isPermaLink="false">6e1e43fdc27c2a9bbf2ab2d0a07adf05</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21800430 - Facility Comp/Enf NOV - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800430?indexName=DateRange</link>
+      <description>21800430 - Facility Comp/Enf NOV - 2026-11-23</description>
+      <guid isPermaLink="false">9fba803efe0b8c71767038ab682887b6</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21800429 - Facility Comp/Enf NOV - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800429?indexName=DateRange</link>
+      <description>21800429 - Facility Comp/Enf NOV - 2026-11-23</description>
+      <guid isPermaLink="false">9e37e9b55bd045ab58a5ece9805b373d</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21800428 - Facility Comp/Enf NOV - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800428?indexName=DateRange</link>
+      <description>21800428 - Facility Comp/Enf NOV - 2026-11-23</description>
+      <guid isPermaLink="false">11c0dc4384f886a0fd0fbe9fa7b9ee68</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21800427 - Facility Comp/Enf NOV - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800427?indexName=DateRange</link>
+      <description>21800427 - Facility Comp/Enf NOV - 2026-11-23</description>
+      <guid isPermaLink="false">e5700777ab6aa4f756df9e4ddf234859</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21800426 - Facility Comp/Enf NOV - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21800426?indexName=DateRange</link>
+      <description>21800426 - Facility Comp/Enf NOV - 2026-11-23</description>
+      <guid isPermaLink="false">af86ac04f027550ea2615b1afca3ab13</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21798822 - Facility Correspondence Release Reporting - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21798822?indexName=DateRange</link>
+      <description>21798822 - Facility Correspondence Release Reporting - 2026-11-23</description>
+      <guid isPermaLink="false">5ef00b3f9116861437a5c72b0537c002</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21798805 - Facility Correspondence Release Reporting - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21798805?indexName=DateRange</link>
+      <description>21798805 - Facility Correspondence Release Reporting - 2026-11-23</description>
+      <guid isPermaLink="false">2d48a80025a7741f534dec8ff9bc87da</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21798803 - Facility Correspondence Release Reporting - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21798803?indexName=DateRange</link>
+      <description>21798803 - Facility Correspondence Release Reporting - 2026-11-23</description>
+      <guid isPermaLink="false">7750e2c2b7251c4ff02f3bdbb1adeadf</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21798802 - Facility Correspondence Release Reporting - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21798802?indexName=DateRange</link>
+      <description>21798802 - Facility Correspondence Release Reporting - 2026-11-23</description>
+      <guid isPermaLink="false">a73fd5a4ff49aaef47d104d28ad36330</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21798763 - Facility Correspondence Release Reporting - 2026-11-23</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21798763?indexName=DateRange</link>
+      <description>21798763 - Facility Correspondence Release Reporting - 2026-11-23</description>
+      <guid isPermaLink="false">54392a7d1ac8d9ca4b50f7f78eb5b671</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-08T22:01:38.030598+00:00</oes:firstDiscovered>
+    </item>
     <item>
       <title>OCC Violation Feed — Search Status</title>
       <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/Home</link>
-      <description>Search for November 23, 2026. The Oklahoma Corporation Commission (OCC) search returned no documents. The OCC search sometimes returns empty results even when documents are available, so we could not confirm whether any matching documents were available. No new documents were added to the feed.</description>
+      <description>Search for November 23, 2026. We could not complete the OCC search. Additional matching documents may be available. 25 matching documents were retrieved. 25 new documents were added to the feed.</description>
       <guid isPermaLink="false">occ-violation-search-no-results-status</guid>
       <pubDate>Wed, 02 Dec 2026 10:01:46 +0000</pubDate>
     </item>
