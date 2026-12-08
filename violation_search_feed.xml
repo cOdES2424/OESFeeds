@@ -5,11 +5,11 @@
     <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/Home</link>
     <description>Feed of violations from the Oklahoma Corporation Commission</description>
     <language>en-US</language>
-    <lastBuildDate>Mon, 07 Dec 2026 19:54:51 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 07:47:36 +0000</lastBuildDate>
     <item>
       <title>OCC Violation Feed — Search Status</title>
       <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/Home</link>
-      <description>Search for November 22, 2026. The documents returned by OCC did not match the feed’s search criteria. No new documents were added to the feed.</description>
+      <description>Search for November 23, 2026. The Oklahoma Corporation Commission (OCC) search returned no documents. The OCC search sometimes returns empty results even when documents are available, so we could not confirm whether any matching documents were available. No new documents were added to the feed.</description>
       <guid isPermaLink="false">occ-violation-search-no-results-status</guid>
       <pubDate>Wed, 02 Dec 2026 10:01:46 +0000</pubDate>
     </item>
