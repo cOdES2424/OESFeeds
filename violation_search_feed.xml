@@ -5,7 +5,31 @@
     <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/Home</link>
     <description>Feed of violations from the Oklahoma Corporation Commission</description>
     <language>en-US</language>
-    <lastBuildDate>Fri, 25 Dec 2026 23:05:26 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 08:49:38 +0000</lastBuildDate>
+    <item>
+      <title>21834006 - Facility Correspondence Release Reporting - 2026-12-11</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21834006?indexName=DateRange</link>
+      <description>21834006 - Facility Correspondence Release Reporting - 2026-12-11</description>
+      <guid isPermaLink="false">eb77970516571cf7c9d5bddb3c733294</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-26T08:49:38.952503+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21833988 - Facility Correspondence Release Reporting - 2026-12-11</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21833988?indexName=DateRange</link>
+      <description>21833988 - Facility Correspondence Release Reporting - 2026-12-11</description>
+      <guid isPermaLink="false">5e6b7f3b5dcb696e915f599546390a78</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-26T08:49:38.952503+00:00</oes:firstDiscovered>
+    </item>
+    <item>
+      <title>21833985 - Facility Correspondence Release Reporting - 2026-12-11</title>
+      <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21833985?indexName=DateRange</link>
+      <description>21833985 - Facility Correspondence Release Reporting - 2026-12-11</description>
+      <guid isPermaLink="false">0e359c9f1a1d6e32db45a6cd2697474e</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <oes:firstDiscovered>2026-12-26T08:49:38.952503+00:00</oes:firstDiscovered>
+    </item>
     <item>
       <title>21834009 - Facility Correspondence Release Reporting - 2026-12-10</title>
       <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/ImageDetails/21834009?indexName=DateRange</link>
@@ -345,7 +369,7 @@
     <item>
       <title>OCC Violation Feed — Search Status</title>
       <link>https://apps.occ.ok.gov/PSTPortal/PublicImaging/Home</link>
-      <description>Search for December 10, 2026. 42 matching documents were retrieved. No new documents were added to the feed.</description>
+      <description>Search for December 11, 2026. We could not complete the OCC search. Additional matching documents may be available. 3 matching documents were retrieved. 3 new documents were added to the feed.</description>
       <guid isPermaLink="false">occ-violation-search-no-results-status</guid>
       <pubDate>Wed, 02 Dec 2026 10:01:46 +0000</pubDate>
     </item>
